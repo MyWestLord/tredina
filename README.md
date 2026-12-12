@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="TREDINA: a tiny robot that trades your terminal" width="100%">
+  <img src="assets/tredina-banner.jpg" alt="TREDINA: a tiny robot that trades your terminal" width="100%">
 </p>
 
 <h1 align="center">TREDINA</h1>
