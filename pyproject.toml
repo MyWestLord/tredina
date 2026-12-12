@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tredina"
+version = "0.1.0"
+description = "A tiny robot that trades your terminal. Order-book stretch bot with a face, a risk engine and a paper broker."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "MyWestLord" }]
+requires-python = ">=3.10"
+dependencies = ["rich>=13"]
+keywords = ["trading", "trading-bot", "order-book", "kelly-criterion", "crypto", "tui", "terminal", "paper-trading", "mascot"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Topic :: Office/Business :: Financial :: Investment",
+]
+
+[project.optional-dependencies]
+live = ["ccxt>=4"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+tredina = "tredina.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MyWestLord/tredina"
+
+[tool.setuptools.packages.find]
+include = ["tredina*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
