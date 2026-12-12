@@ -49,6 +49,10 @@ def _common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--journal", default="", help="append every fill to this JSONL file")
 
 
+def _sgn(v: float) -> str:
+    return f"{'+' if v >= 0 else '-'}${abs(v):,.2f}"
+
+
 def _print_stats(s, as_json: bool) -> None:
     d = {
         "start": round(s.start_equity, 2), "end": round(s.end_equity, 2), "pnl": round(s.pnl, 2), "return_pct": round(s.ret_pct, 2),
@@ -73,7 +77,7 @@ def _print_stats(s, as_json: bool) -> None:
         ("trades", f"{s.trades}  ([#5ef0a6]{s.wins}W[/] / [#ff5d73]{s.losses}L[/], {s.win_rate:.0%})"),
         ("profit factor", f"{s.profit_factor:.2f}"),
         ("avg win / avg loss", f"${s.avg_win:,.2f} / ${abs(s.avg_loss):,.2f}"),
-        ("best / worst", f"+${s.best:,.2f} / -${abs(s.worst):,.2f}"),
+        ("best / worst", f"{_sgn(s.best)} / {_sgn(s.worst)}"),
         ("max drawdown", f"{s.max_drawdown_pct:.2f}%"),
         ("fees paid", f"${s.fees:,.2f}"),
     ]
